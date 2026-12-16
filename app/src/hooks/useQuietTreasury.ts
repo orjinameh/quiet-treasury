@@ -404,6 +404,7 @@ export function useQuietTreasury() {
     (fixture?: "tunnel-off" | "ip-match") => {
       setBusySafe(null);
       setMode("rehearsal");
+      setSigner(null);
       resetRunState();
       rehearsalPayoutCountRef.current = 0;
       usedDigestsRef.current.clear();
@@ -1186,6 +1187,7 @@ export function useQuietTreasury() {
     setMode(null);
     setPolicy("idle");
     setPolicyDetail("Run preflight to enable signing.");
+    setSigner(null);
     resetRunState();
     setBalances(INITIAL_BALANCES);
     pushToast("info", "Session reset", "Tunnel disconnected and ephemeral state cleared.");

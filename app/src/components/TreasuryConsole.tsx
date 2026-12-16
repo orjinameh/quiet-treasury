@@ -233,7 +233,11 @@ export function TreasuryConsole() {
                 <button
                   type="button"
                   className="button button-ghost"
-                  onClick={() => void api.resetSession()}
+                  onClick={() => {
+                    setShowImportKey(false);
+                    setImportKey("");
+                    void api.resetSession();
+                  }}
                   disabled={Boolean(api.busy)}
                 >
                   <RotateCcw size={14} aria-hidden="true" />

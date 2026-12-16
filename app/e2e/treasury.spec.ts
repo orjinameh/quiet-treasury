@@ -82,4 +82,15 @@ test.describe("Quiet Treasury console", () => {
     await expect(page.getByRole("button", { name: "Rehearsal mode" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Routing report" })).toBeVisible();
   });
+
+  test("reset clears the in-memory signer", async ({ page }) => {
+    await openConsole(page);
+    await page.getByRole("button", { name: "Rehearsal mode" }).click();
+    await expect(page.getByText("Rehearsal ready — simulated checks only")).toBeVisible();
+    await page.getByRole("button", { name: "Generate signer" }).click();
+    await expect(page.getByText("demo · memory only")).toBeVisible();
+    await page.getByRole("button", { name: "Reset" }).click();
+    await expect(page.getByRole("button", { name: "Generate signer" })).toBeVisible();
+    await expect(page.getByText("demo · memory only")).toHaveCount(0);
+  });
 });

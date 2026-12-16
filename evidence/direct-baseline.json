@@ -1,0 +1,45 @@
+{
+  "kind": "direct-clearnet-baseline",
+  "note": "Clearnet latency baseline only. NOT a routing report, NOT proof of mixnet traversal, and NOT valid routing evidence on its own.",
+  "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+  "measuredAt": "2026-12-16T15:24:17.271Z",
+  "samplesPerFlow": 5,
+  "flows": [
+    {
+      "method": "eth_chainId",
+      "samples": 5,
+      "durationsMs": [
+        441,
+        84,
+        81,
+        82,
+        81
+      ],
+      "medianMs": 82
+    },
+    {
+      "method": "eth_blockNumber",
+      "samples": 5,
+      "durationsMs": [
+        81,
+        80,
+        81,
+        83,
+        82
+      ],
+      "medianMs": 81
+    },
+    {
+      "method": "eth_getBalance",
+      "samples": 5,
+      "durationsMs": [
+        102,
+        79,
+        81,
+        82,
+        82
+      ],
+      "medianMs": 82
+    }
+  ]
+}

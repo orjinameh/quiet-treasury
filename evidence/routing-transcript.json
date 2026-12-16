@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "runNonce": "0x531566a5737d559fdeac7843b9f3b46f",
+  "timestampUtc": "2026-12-16T15:23:06.456Z",
+  "chainId": 97,
+  "vault": "0x7aeD68B9E53b5106eF864De7471947BA6F915De5",
+  "token": "0x3f2c376413F9C7fB66d0C24959a57C4B4EB38A71",
+  "recipient": "0x000000000000000000000000000000000000dEaD",
+  "amount": "125000000000000000000",
+  "nonce": 4,
+  "checks": {
+    "cspCanaryBlocked": true,
+    "tunnelReady": true,
+    "ipsDiffer": true,
+    "mixnetIpHash": "0x3e8affb4d59d3a6d87f9c94d7dd393d21a2f67c57d6c5dc07db52e655f483177",
+    "directIpHash": "0x13fb36b47ad540f50fadeab15c2a31d8bb428fde4ba6018bd38add88e6f865ea",
+    "leakEvents": 0
+  },
+  "flows": [
+    {
+      "host": "validator.nymtech.net / entry gateway",
+      "method": "setup",
+      "phase": "setup",
+      "route": "clearnet",
+      "status": "ok"
+    },
+    {
+      "host": "api.ipify.org",
+      "method": "echo-baseline",
+      "phase": "baseline",
+      "route": "clearnet",
+      "status": "ok"
+    },
+    {
+      "host": "api.ipify.org",
+      "method": "echo-mixnet",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getBalance",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_chainId",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    },
+    {
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getTransactionCount",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok"
+    }
+  ],
+  "simulated": false
+}

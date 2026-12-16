@@ -1,0 +1,477 @@
+{
+  "mode": "live",
+  "simulated": false,
+  "generatedAt": "2026-12-16T15:23:28.391Z",
+  "chainId": 97,
+  "rpcHost": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+  "echoHost": "api.ipify.org",
+  "vault": "0x7aeD68B9E53b5106eF864De7471947BA6F915De5",
+  "token": "0x3f2c376413F9C7fB66d0C24959a57C4B4EB38A71",
+  "checks": {
+    "canary": {
+      "status": "pass",
+      "detail": "connect-src blocked direct request (https://data-seed-prebsc-1-s1.bnbchain.org:8545/)",
+      "at": "2026-12-16T15:21:19.002Z"
+    },
+    "tunnel": {
+      "status": "pass",
+      "detail": "Tunnel ready in 3227 ms",
+      "at": "2026-12-16T15:21:23.543Z"
+    },
+    "sourceIp": {
+      "status": "pass",
+      "detail": "Mixnet IP 109.199.120.x differs from direct 172.166.156.x",
+      "at": "2026-12-16T15:21:33.397Z"
+    },
+    "guard": {
+      "status": "pass",
+      "detail": "fetch/XHR guard installed at startup"
+    }
+  },
+  "leaks": [],
+  "flows": [
+    {
+      "label": "CSP canary direct RPC attempt",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "canary",
+      "phase": "canary",
+      "route": "blocked",
+      "status": "blocked",
+      "durationMs": 264,
+      "id": "flow-1797434479000-95d2ea",
+      "timestamp": "2026-12-16T15:21:19.000Z"
+    },
+    {
+      "label": "Nym tunnel setup (topology + gateway)",
+      "host": "validator.nymtech.net / entry gateway",
+      "method": "setup",
+      "phase": "setup",
+      "route": "clearnet",
+      "status": "ok",
+      "durationMs": 3227,
+      "id": "flow-1797434483543-0a52b8",
+      "timestamp": "2026-12-16T15:21:23.543Z"
+    },
+    {
+      "label": "Echo source IP (baseline)",
+      "host": "api.ipify.org",
+      "method": "echo-baseline",
+      "phase": "baseline",
+      "route": "clearnet",
+      "status": "ok",
+      "durationMs": 135,
+      "id": "flow-1797434483677-5b44b3",
+      "timestamp": "2026-12-16T15:21:23.677Z"
+    },
+    {
+      "label": "Echo source IP (mixnet)",
+      "host": "api.ipify.org",
+      "method": "echo-mixnet",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 9717,
+      "id": "flow-1797434493394-a5978e",
+      "timestamp": "2026-12-16T15:21:33.394Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 9618,
+      "simulated": false,
+      "id": "flow-1797434503599-787758",
+      "timestamp": "2026-12-16T15:21:43.599Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 11088,
+      "simulated": false,
+      "id": "flow-1797434505071-7d027f",
+      "timestamp": "2026-12-16T15:21:45.071Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 11342,
+      "simulated": false,
+      "id": "flow-1797434505325-c02a65",
+      "timestamp": "2026-12-16T15:21:45.325Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 13670,
+      "simulated": false,
+      "id": "flow-1797434507653-215b4e",
+      "timestamp": "2026-12-16T15:21:47.653Z"
+    },
+    {
+      "label": "eth_getBalance",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getBalance",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 15242,
+      "simulated": false,
+      "id": "flow-1797434509226-d285f2",
+      "timestamp": "2026-12-16T15:21:49.226Z"
+    },
+    {
+      "label": "eth_chainId",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_chainId",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 559,
+      "simulated": false,
+      "id": "flow-1797434587021-cce34e",
+      "timestamp": "2026-12-16T15:23:07.021Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 6410,
+      "simulated": false,
+      "id": "flow-1797434592871-21d387",
+      "timestamp": "2026-12-16T15:23:12.871Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 6571,
+      "simulated": false,
+      "id": "flow-1797434593032-ca545e",
+      "timestamp": "2026-12-16T15:23:13.032Z"
+    },
+    {
+      "label": "eth_getTransactionCount",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getTransactionCount",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 712,
+      "simulated": false,
+      "id": "flow-1797434593747-44dce0",
+      "timestamp": "2026-12-16T15:23:13.747Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 637,
+      "simulated": false,
+      "id": "flow-1797434594404-2436e5",
+      "timestamp": "2026-12-16T15:23:14.404Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 782,
+      "simulated": false,
+      "id": "flow-1797434595186-2e536c",
+      "timestamp": "2026-12-16T15:23:15.186Z"
+    },
+    {
+      "label": "eth_estimateGas",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_estimateGas",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 374,
+      "simulated": false,
+      "id": "flow-1797434595563-f8aa3d",
+      "timestamp": "2026-12-16T15:23:15.563Z"
+    },
+    {
+      "label": "eth_fillTransaction",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_fillTransaction",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 825,
+      "simulated": false,
+      "id": "flow-1797434596894-f7285b",
+      "timestamp": "2026-12-16T15:23:16.894Z"
+    },
+    {
+      "label": "eth_getBlockByNumber",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getBlockByNumber",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 1623,
+      "simulated": false,
+      "id": "flow-1797434598519-202c5e",
+      "timestamp": "2026-12-16T15:23:18.519Z"
+    },
+    {
+      "label": "eth_maxPriorityFeePerGas",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_maxPriorityFeePerGas",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 2434,
+      "simulated": false,
+      "id": "flow-1797434599330-9f1dcf",
+      "timestamp": "2026-12-16T15:23:19.330Z"
+    },
+    {
+      "label": "eth_sendRawTransaction",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_sendRawTransaction",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 878,
+      "simulated": false,
+      "id": "flow-1797434600215-847dbf",
+      "timestamp": "2026-12-16T15:23:20.215Z"
+    },
+    {
+      "label": "eth_getTransactionReceipt",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getTransactionReceipt",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 528,
+      "simulated": false,
+      "id": "flow-1797434600744-d8db63",
+      "timestamp": "2026-12-16T15:23:20.744Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 2169,
+      "simulated": false,
+      "id": "flow-1797434602915-f5655b",
+      "timestamp": "2026-12-16T15:23:22.915Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 4145,
+      "simulated": false,
+      "id": "flow-1797434604892-f66d8c",
+      "timestamp": "2026-12-16T15:23:24.892Z"
+    },
+    {
+      "label": "eth_getBalance",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getBalance",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 4335,
+      "simulated": false,
+      "id": "flow-1797434605082-19ac39",
+      "timestamp": "2026-12-16T15:23:25.082Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 4407,
+      "simulated": false,
+      "id": "flow-1797434605153-ba3d5c",
+      "timestamp": "2026-12-16T15:23:25.153Z"
+    },
+    {
+      "label": "eth_call",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_call",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 6306,
+      "simulated": false,
+      "id": "flow-1797434607052-a05d39",
+      "timestamp": "2026-12-16T15:23:27.052Z"
+    },
+    {
+      "label": "eth_getTransactionReceipt",
+      "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "method": "eth_getTransactionReceipt",
+      "phase": "app",
+      "route": "mixnet",
+      "status": "ok",
+      "durationMs": 978,
+      "simulated": false,
+      "id": "flow-1797434608390-e7dc48",
+      "timestamp": "2026-12-16T15:23:28.390Z"
+    }
+  ],
+  "setupMs": 3227,
+  "directIpRedacted": "172.166.156.x",
+  "mixnetIpRedacted": "109.199.120.x",
+  "digest": "0x59fb1b023978824b17c5ab25867f798b142aaac63ccedcf9a627f66f550bda1f",
+  "transcript": {
+    "version": 1,
+    "runNonce": "0x531566a5737d559fdeac7843b9f3b46f",
+    "timestampUtc": "2026-12-16T15:23:06.456Z",
+    "chainId": 97,
+    "vault": "0x7aeD68B9E53b5106eF864De7471947BA6F915De5",
+    "token": "0x3f2c376413F9C7fB66d0C24959a57C4B4EB38A71",
+    "recipient": "0x000000000000000000000000000000000000dEaD",
+    "amount": "125000000000000000000",
+    "nonce": 4,
+    "checks": {
+      "cspCanaryBlocked": true,
+      "tunnelReady": true,
+      "ipsDiffer": true,
+      "mixnetIpHash": "0x3e8affb4d59d3a6d87f9c94d7dd393d21a2f67c57d6c5dc07db52e655f483177",
+      "directIpHash": "0x13fb36b47ad540f50fadeab15c2a31d8bb428fde4ba6018bd38add88e6f865ea",
+      "leakEvents": 0
+    },
+    "flows": [
+      {
+        "host": "validator.nymtech.net / entry gateway",
+        "method": "setup",
+        "phase": "setup",
+        "route": "clearnet",
+        "status": "ok"
+      },
+      {
+        "host": "api.ipify.org",
+        "method": "echo-baseline",
+        "phase": "baseline",
+        "route": "clearnet",
+        "status": "ok"
+      },
+      {
+        "host": "api.ipify.org",
+        "method": "echo-mixnet",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_call",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_call",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_call",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_call",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_getBalance",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_chainId",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_call",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_call",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      },
+      {
+        "host": "data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "method": "eth_getTransactionCount",
+        "phase": "app",
+        "route": "mixnet",
+        "status": "ok"
+      }
+    ],
+    "simulated": false
+  },
+  "payout": {
+    "id": "payout-1797434600746-a0f6b0",
+    "hash": "0x0d2808d2df24df99fe34ce29f9c064a9b54f09cbebcf839fb1dddbd88736b289",
+    "status": "confirmed",
+    "digest": "0x59fb1b023978824b17c5ab25867f798b142aaac63ccedcf9a627f66f550bda1f",
+    "eventDigest": "0x59fb1b023978824b17c5ab25867f798b142aaac63ccedcf9a627f66f550bda1f",
+    "payoutId": "2",
+    "blockNumber": "148834113",
+    "explorerUrl": "https://testnet.bscscan.com/tx/0x0d2808d2df24df99fe34ce29f9c064a9b54f09cbebcf839fb1dddbd88736b289",
+    "simulated": false,
+    "at": "2026-12-16T15:23:20.746Z"
+  },
+  "verified": true
+}

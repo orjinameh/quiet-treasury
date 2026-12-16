@@ -1,0 +1,8 @@
+tx:              0x0d2808d2df24df99fe34ce29f9c064a9b54f09cbebcf839fb1dddbd88736b289
+block:           148834113
+vault:           0x7aeD68B9E53b5106eF864De7471947BA6F915De5
+payoutId:        2
+computed digest: 0x59fb1b023978824b17c5ab25867f798b142aaac63ccedcf9a627f66f550bda1f
+event digest:    0x59fb1b023978824b17c5ab25867f798b142aaac63ccedcf9a627f66f550bda1f
+token/recipient/amount match: true
+PASS: routeDigest and payout parameters match.

@@ -1,0 +1,10 @@
+On-chain eth_call simulations from vault owner (no transaction sent):
+reused digest: REVERTED — RouteDigestAlreadyUsed(bytes32) (selector 0xca262d09)
+zero digest: REVERTED — ZeroRouteDigest() (selector 0x31540006)
+
+UI/e2e refusal coverage (Playwright, rehearsal/fixture paths):
+- CSP canary fixture blocks direct RPC and disables signing
+- fetch guard rejects direct cross-origin RPC and records a leak
+- tunnel-off deep link opens blocked rehearsal scene
+- IP-match deep link opens blocked rehearsal scene
+Run: cd app && npm run test:e2e

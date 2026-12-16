@@ -1,0 +1,11 @@
+node_modules/
+app/.next/
+app/.env.local
+contracts/.env
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+evidence/*.local.*
+test-results/
+playwright-report/
+*.tsbuildinfo

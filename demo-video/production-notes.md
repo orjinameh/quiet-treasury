@@ -10,6 +10,11 @@
 - `on-screen-text-and-transitions.md` — visual system, on-screen text, labels, transitions.
 - `production-notes.md` — this file.
 
+## Public links
+- YouTube: https://youtu.be/_Wlyak_-1fc (title: *Quiet treasury demo*)
+- Hosted demo: https://quiet-treasury.vercel.app
+- Repository: https://github.com/orjinameh/quiet-treasury
+
 ## Source evidence used (all real unless labelled simulated)
 | Asset | Source | Used in |
 |---|---|---|
@@ -33,12 +38,14 @@
 - No claim of BscScan source verification; BscScan was not screenshotted because of a Cloudflare challenge (not bypassed).
 - Testnet only (BNB Smart Chain testnet, chain ID 97). No mainnet keys or funds.
 
-## Technical build (reproducible from `/tmp/opencode/video-build/`)
-- Plates rendered at 1920×1080 with Playwright/Chromium from local HTML/CSS using Inter and JetBrains Mono.
+## Technical build
+- Plates rendered at 1920×1080 with Playwright/Chromium from local HTML/CSS using Inter and JetBrains Mono. The intermediate render plates and temporary build directory were not committed; the shipped deliverables and source evidence are in this repository.
 - VO synthesized with `edge-tts` (`en-US-AndrewNeural`, rate `-2%`, pitch `-2Hz`, WordBoundary events), scene durations 15.6 / 18.0 / 42.2 / 26.4 / 17.3 / 32.4 / 17.2 / 9.2 s (total 178.3 s).
 - Original ambient underscore generated with numpy and mixed under VO; loudness normalized.
 - Video rendered with ffmpeg zoompan push-ins, concatenated, captions burned in from ASS, audio muxed, then encoded to a conservative iPad-compatible profile: H.264 Main@L4.0 (1080p) / Main@L3.1 (720p), yuv420p, explicit BT.709 color tags, 1:1 SAR, `avc1` tag, `mp42` brand, AAC-LC, `+faststart` (moov before mdat).
+- The demo is published on YouTube at https://youtu.be/_Wlyak_-1fc; local 1080p and 720p MP4 copies are included as backups. The hosted demo is https://quiet-treasury.vercel.app.
 
 ## Known gaps
-- Hosted demo URL and public video upload (e.g. YouTube/X) are not part of this package; the MP4 is ready to upload.
-- BscScan source verification was not performed (no explorer API key in environment).
+- BscScan source verification was not performed (no explorer API key in environment); BscScan pages could not be screenshotted because of a Cloudflare challenge, which was not bypassed.
+- The live payout/preflight evidence was captured in the local production build (`localhost:3100`), not on the hosted URL. The hosted demo does not include the vault owner private key.
+- Hosted app screenshot in the root README is an idle-state capture, not a live preflight/payout run.

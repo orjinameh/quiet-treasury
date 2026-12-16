@@ -28,3 +28,5 @@ This directory contains **real** outputs captured from the deployed app and cont
 - The tx exists on BSC testnet and the `PayoutExecuted` event's `routeDigest` matches the transcript (`verify-attestation.txt`).
 - Rehearsal/simulated outputs remain clearly labeled and are not presented as live routing evidence.
 - BscScan source verification was not performed (no explorer API key available in this environment); both deployed addresses have bytecode present via RPC.
+- The saved live run was captured in the local production build (`localhost:3100`), not on the hosted URL. The hosted demo is https://quiet-treasury.vercel.app; the idle-state screenshot at `../docs/assets/hosted-console.png` was captured from that URL on 2026-12-16 after commit `cd6c7c8` and is not a live preflight/payout run.
+- `../docs/assets/csp-canary.gif` and `../docs/assets/fail-closed.gif` are clips from the demo video (published at https://youtu.be/_Wlyak_-1fc). The first shows the real live evidence scene; the second shows the watermarked simulated rehearsal refusal fixture and is not valid routing evidence.

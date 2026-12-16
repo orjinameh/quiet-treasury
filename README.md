@@ -115,8 +115,9 @@ A treasury payout console where a DAO signer prepares, simulates, signs, and bro
    - **Live payout against the deployed vault:** click **Use owner key** and paste the vault owner testnet key (memory only, never persisted or logged). The deployed vault is `Ownable`; its owner is `0x85DfF0bA9f235a9672fB25efe61FBC3323E8815b`. **The owner private key is not included in this repository or the hosted demo.** If you do not control the owner key, transfer vault ownership to a signer you control or deploy your own contracts with §5.5. Get testnet tBNB from https://testnet.bnbchain.org/faucet-smart if you need gas; **Faucet +1,000** calls `MockBEP20.faucet()` via mixnet (once per 24h per address).
 4. Enter a recipient address and amount, then click **Prepare payout**. The app reads chain ID, token decimals, vault qUSD balance and nonce, checks `usedRouteDigests[digest]`, simulates `QuietTreasuryVault.executePayout(...)`, and estimates gas — all through `mixFetch` over the Nym mixnet. It freezes the canonical transcript and shows the **route digest** (`keccak256` of canonical transcript JSON).
 5. Click **Sign & broadcast**. The app signs locally with viem and sends one transaction via mixnet. It records the tx hash immediately as **pending** and polls for the receipt; it never automatically re-signs on timeout. On confirmation it parses `PayoutExecuted` and checks the event's `routeDigest` against the prepared transcript.
-6. Click **Verify attestation** to re-read the receipt through `mixFetch` and compare again, then download **Report .md**, **.json**, and **Transcript** from the Routing report panel. Judges can independently run:
+6. Click **Verify attestation** to re-read the receipt through `mixFetch` and compare again, then download **Report .md**, **.json**, and **Transcript** from the Routing report panel. Judges can independently run (from a fresh clone, run `npm install` once at the repository root first so `viem` is available):
    ```bash
+   npm install   # at quiet-treasury root, once
    node scripts/verify-attestation.mjs --tx <txHash> --transcript routing-transcript.json
    ```
 7. Open the transaction on https://testnet.bscscan.com/tx/<txHash>. In **Logs** you will see `PayoutExecuted(payoutId, token, recipient, amount, routeDigest)`.
@@ -356,6 +357,14 @@ Non-97 networks (e.g. local Hardhat) write `<network>.json` instead of `bsc-test
 ## 6. Run locally and deploy
 
 Prerequisites: Node 20+ (tested on Node 24.22.2), npm, a modern Chromium/Firefox browser. No wallet extension is needed; the demo uses an ephemeral local testnet-only signer so no extension background RPC can bypass the page's CSP.
+
+From a fresh clone, install the root dependency once for the judge CLI scripts (`viem`):
+
+```bash
+npm install   # at the quiet-treasury repository root
+```
+
+Then run the app:
 
 ```bash
 cd app

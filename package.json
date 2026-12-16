@@ -1,0 +1,13 @@
+{
+  "name": "quiet-treasury",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify:attestation": "node scripts/verify-attestation.mjs",
+    "baseline:direct": "node scripts/measure-direct-baseline.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.38.5"
+  }
+}

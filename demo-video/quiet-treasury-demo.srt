@@ -1,0 +1,252 @@
+1
+00:00:01,040 --> 00:00:03,393
+When a DAO executes a treasury payout,
+
+2
+00:00:03,433 --> 00:00:05,791
+the transaction is not the only thing that
+
+3
+00:00:05,831 --> 00:00:08,362
+matters. The network path matters too.
+
+4
+00:00:08,696 --> 00:00:11,840
+Direct RPC connections can expose the signer's
+
+5
+00:00:11,880 --> 00:00:15,060
+source IP to the services handling wallet requests.
+
+6
+00:00:16,440 --> 00:00:19,367
+Quiet Treasury brings privacy-aware routing into the
+
+7
+00:00:19,407 --> 00:00:20,521
+treasury workflow.
+
+8
+00:00:20,856 --> 00:00:23,732
+It uses the Nym mixnet to route blockchain
+
+9
+00:00:23,772 --> 00:00:27,303
+RPC traffic, while security controls prevent direct
+
+10
+00:00:27,343 --> 00:00:29,338
+connections to routed destinations.
+
+11
+00:00:29,664 --> 00:00:32,604
+This is a testnet demonstration on BNB Smart
+
+12
+00:00:32,644 --> 00:00:33,544
+Chain.
+
+13
+00:00:34,440 --> 00:00:37,584
+Before signing is enabled, Quiet Treasury proves its
+
+14
+00:00:37,624 --> 00:00:39,248
+routing policy is active.
+
+15
+00:00:39,576 --> 00:00:42,541
+A deliberate direct RPC request is blocked by
+
+16
+00:00:42,581 --> 00:00:45,047
+the browser's Content Security Policy.
+
+17
+00:00:45,384 --> 00:00:48,451
+The application then establishes its Nym tunnel and
+
+18
+00:00:48,491 --> 00:00:49,746
+checks the network path.
+
+19
+00:00:49,836 --> 00:00:52,738
+Signing stays disabled until every security check
+
+20
+00:00:52,778 --> 00:00:55,923
+passes. If the tunnel fails, the IP check
+
+21
+00:00:55,963 --> 00:00:58,946
+fails, or a leak is detected, the application
+
+22
+00:00:58,986 --> 00:01:00,266
+refuses to proceed.
+
+23
+00:01:00,600 --> 00:01:03,068
+Note that the Nym entry gateway can see
+
+24
+00:01:03,108 --> 00:01:06,173
+the client's IP, though not the routed destinations.
+
+25
+00:01:06,504 --> 00:01:10,228
+The policy itself is enforced client-side by CSP,
+
+26
+00:01:10,280 --> 00:01:12,607
+a JavaScript guard, tunnel checks,
+
+27
+00:01:12,647 --> 00:01:14,373
+and source-IP comparison.
+
+28
+00:01:16,640 --> 00:01:19,516
+Once the routing policy is ready, the treasurer
+
+29
+00:01:19,556 --> 00:01:21,761
+can load a testnet signer and prepare a
+
+30
+00:01:21,801 --> 00:01:25,129
+payout. Blockchain reads, simulation,
+
+31
+00:01:25,180 --> 00:01:27,833
+and gas estimation are routed through the mixnet.
+
+32
+00:01:28,160 --> 00:01:30,704
+Quiet Treasury freezes a canonical routing
+
+33
+00:01:30,744 --> 00:01:33,988
+transcript and calculates its cryptographic digest.
+
+34
+00:01:34,079 --> 00:01:36,872
+This digest is a commitment to the transcript.
+
+35
+00:01:37,208 --> 00:01:39,701
+It is not a cryptographic proof that packets
+
+36
+00:01:39,741 --> 00:01:40,932
+traversed the mixnet.
+
+37
+00:01:43,040 --> 00:01:45,890
+The transaction is signed locally and broadcast
+
+38
+00:01:45,930 --> 00:01:46,830
+through the mixnet.
+
+39
+00:01:47,144 --> 00:01:49,912
+The application then checks the confirmed on-chain
+
+40
+00:01:49,952 --> 00:01:52,290
+event against the routing digest generated during
+
+41
+00:01:52,330 --> 00:01:54,249
+preparation. One payout.
+
+42
+00:01:54,339 --> 00:01:55,741
+One routing commitment.
+
+43
+00:01:56,072 --> 00:01:58,354
+Independently verifiable evidence.
+
+44
+00:02:00,340 --> 00:02:03,293
+This is where Quiet Treasury goes beyond ordinary
+
+45
+00:02:03,333 --> 00:02:04,880
+private RPC routing.
+
+46
+00:02:04,971 --> 00:02:07,490
+The vault emits the route digest alongside the
+
+47
+00:02:07,530 --> 00:02:10,546
+payout event. The downloaded transcript can be
+
+48
+00:02:10,586 --> 00:02:12,823
+independently checked against the transaction,
+
+49
+00:02:12,976 --> 00:02:15,686
+making the routing report tamper-evident and linked
+
+50
+00:02:15,726 --> 00:02:17,172
+to the on-chain payout.
+
+51
+00:02:17,500 --> 00:02:20,261
+The contract validates the digest and prevents
+
+52
+00:02:20,301 --> 00:02:23,851
+reuse; it does not independently verify Nym routing.
+
+53
+00:02:24,172 --> 00:02:27,130
+And the transaction itself is public on-chain;
+
+54
+00:02:27,208 --> 00:02:30,084
+this protects network metadata, not on-chain
+
+55
+00:02:30,124 --> 00:02:31,024
+anonymity.
+
+56
+00:02:32,740 --> 00:02:35,495
+Privacy is not treated as an optional warning.
+
+57
+00:02:35,585 --> 00:02:38,423
+If routing checks fail, Quiet Treasury refuses to
+
+58
+00:02:38,463 --> 00:02:39,832
+sign or broadcast.
+
+59
+00:02:40,156 --> 00:02:43,070
+It also protects against reused route digests and
+
+60
+00:02:43,110 --> 00:02:44,875
+invalid payout parameters.
+
+61
+00:02:44,966 --> 00:02:48,167
+Fail closed. Never sign on routing failure.
+
+62
+00:02:49,940 --> 00:02:53,487
+Quiet Treasury. Privacy-aware treasury execution,
+
+63
+00:02:53,527 --> 00:02:55,974
+with routing evidence tied to the transaction.
+

@@ -5,7 +5,7 @@
 
 A treasury payout console where a DAO signer prepares, simulates, signs, and broadcasts a BEP-20 payout while **direct RPC/API paths to routed hosts are blocked before transmission** by CSP + a fail-closed guard, and the signed transaction carries a **route digest** that commits to the payout's routing transcript and appears in an on-chain event.
 
-> **Status (2026-12-16):** contracts are deployed to BSC testnet, and a live route-attested qUSD payout was prepared, signed locally, broadcast through Nym `mixFetch`, confirmed on-chain, and verified against the downloaded routing transcript. Real evidence is in [`evidence/`](./evidence/README.md). The hosted demo URL and demo video are not yet published. Source verification on BscScan was not performed because no explorer API key was available in this environment. Never invent addresses, tx hashes, or measurements.
+> **Status (2026-12-16):** contracts are deployed to BSC testnet, and a live route-attested qUSD payout was prepared, signed locally, broadcast through Nym `mixFetch`, confirmed on-chain, and verified against the downloaded routing transcript. Real evidence is in [`evidence/`](./evidence/README.md). The finished 2:58 demo video package is in [`demo-video/`](./demo-video/README.md); the hosted demo URL and public video upload are not yet published. Source verification on BscScan was not performed because no explorer API key was available in this environment. Never invent addresses, tx hashes, or measurements.
 
 ### What is built and verified
 
@@ -17,14 +17,14 @@ A treasury payout console where a DAO signer prepares, simulates, signs, and bro
   - `contracts`: `npx hardhat test` — 9 passing.
   - Live BSC testnet payout #2 (captured evidence): tx `0x0d2808d2df24df99fe34ce29f9c064a9b54f09cbebcf839fb1dddbd88736b289`, block `148834113`, payoutId `2`, 125 qUSD to `0x000000000000000000000000000000000000dEaD`; on-chain `PayoutExecuted.routeDigest` matches `evidence/routing-transcript.json`; `node scripts/verify-attestation.mjs ...` prints **PASS**. An earlier live payout (#1, tx `0x2f4770eed6dce7ebfaa2df4cfb2f6fbe3a63776977180880e184efe7372c2c65`) also confirmed on-chain; the captured report/transcript correspond to payout #2.
   - Live run details: CSP canary blocked the direct RPC fetch, Nym tunnel reached ready in 3,227 ms, mixnet/direct echo IPs differed, zero leak events, all RPC reads/simulation/estimate/broadcast/receipt calls went through `mixFetch`. The route-attested payout and refusal evidence are saved under `evidence/`.
-- **Not yet verified:** BscScan source verification, hosted deployment URL, and demo video. The browser e2e payout flow uses clearly watermarked **rehearsal mode**; live payout requires the vault owner testnet key (or deploying your own contracts).
+- **Not yet verified:** BscScan source verification and hosted deployment URL. The finished demo video package (MP4, SRT, script, storyboard, thumbnail) is included under [`demo-video/`](./demo-video/README.md); public upload is pending. The browser e2e payout flow uses clearly watermarked **rehearsal mode**; live payout requires the vault owner testnet key (or deploying your own contracts).
 
 ---
 
 ## 1. What judges can do in 3 minutes
 
 **Hosted demo:** _not yet published — run locally with §6_  
-**Demo video (≤3 min):** _not yet published_  
+**Demo video (2:58):** [`demo-video/quiet-treasury-demo.mp4`](./demo-video/quiet-treasury-demo.mp4) · [script](./demo-video/voiceover-script.md) · [storyboard](./demo-video/storyboard.md) · [captions](./demo-video/quiet-treasury-demo.srt)  
 **BSC testnet explorer:** https://testnet.bscscan.com/  
 **Live payout evidence:** [`evidence/routing-report.md`](./evidence/routing-report.md) · [`evidence/routing-transcript.json`](./evidence/routing-transcript.json) · tx `0x0d2808d2df24df99fe34ce29f9c064a9b54f09cbebcf839fb1dddbd88736b289`
 
